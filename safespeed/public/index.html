@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SafeSpeed</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14202b">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="logo"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 2 4 5v6c0 5 3.4 9.3 8 11 4.6-1.7 8-6 8-11V5z" fill="#ffb81c"/><path d="m8 12 3 3 5-6" fill="none" stroke="#14202b" stroke-width="2.2" stroke-linecap="round"/></svg>SafeSpeed</div>
+    <span id="chip" class="chip">Not driving</span>
+    <span id="clock" class="chip">Day</span>
+  </header>
+
+  <main>
+    <section id="v-drive" class="view on">
+      <div id="alert" class="alert ok" role="status" aria-live="polite">
+        <div class="ai" id="ai">✓</div>
+        <div><h2 id="at">Ready when you are</h2><p id="ap">Start a drive to get live warnings near schools, junctions and crash spots.</p></div>
+      </div>
+
+      <div class="panel map"><svg id="map" viewBox="0 0 340 220" aria-label="Map of the road ahead"></svg><div class="next" id="nz">No zone ahead</div></div>
+
+      <div class="panel dash">
+        <div class="gauge">
+          <svg viewBox="0 0 160 160" aria-hidden="true">
+            <circle cx="80" cy="80" r="70" class="trk" stroke-dasharray="329.9 440"/>
+            <circle cx="80" cy="80" r="70" class="arc" id="arc" stroke-dasharray="0 440"/>
+          </svg>
+          <div class="num"><b id="v">0</b><small>km/h</small></div>
+        </div>
+        <div class="limit"><div class="sign" id="lim">80</div><small>Limit now</small></div>
+      </div>
+
+      <div class="stats">
+        <div><span>Crash risk</span><b id="rt">20</b><div class="bar"><i id="rb"></i></div></div>
+        <div><span>Distance</span><b id="dist">0.0</b><em>km</em></div>
+        <div><span>Warnings</span><b id="wn">0</b></div>
+      </div>
+      <p class="note" id="st">Zones come from OpenStreetMap and your crash data.</p>
+
+      <div class="cta">
+        <button id="gps" class="pri">Start drive</button>
+        <button id="sim" class="sec">Demo drive</button>
+        <button id="stop" class="stop" hidden>End trip</button>
+      </div>
+    </section>
+
+    <section id="v-trips" class="view">
+      <h1>Your trips</h1>
+      <div id="tl" class="list"></div>
+    </section>
+
+    <section id="v-set" class="view">
+      <h1>Settings</h1>
+      <div class="list">
+        <label class="row"><span>Voice alerts<small>Speaks the warning aloud</small></span><input type="checkbox" id="s-voice"></label>
+        <label class="row"><span>Vibration<small>Buzz on slow-down warnings</small></span><input type="checkbox" id="s-vib"></label>
+        <label class="row"><span>Day / night limits<small>Night lowers limits by 10 km/h</small></span>
+          <select id="s-night"><option value="auto">Auto</option><option value="day">Day</option><option value="night">Night</option></select></label>
+        <label class="row col"><span>Crash data<small>CSV with columns lat, lon, crashes, deaths</small></span><input type="file" id="csv" accept=".csv,text/csv"></label>
+        <label class="row col"><span>Admin key<small>Only needed if the server sets ADMIN_KEY</small></span><input type="password" id="s-key" autocomplete="off"></label>
+        <button id="clr" class="sec wide">Delete my trip history</button>
+      </div>
+    </section>
+  </main>
+
+  <nav>
+    <button data-v="drive" class="on"><i>◉</i>Drive</button>
+    <button data-v="trips"><i>☰</i>Trips</button>
+    <button data-v="set"><i>⚙</i>Settings</button>
+  </nav>
+
+  <dialog id="sum">
+    <h2>Trip complete</h2>
+    <div class="score"><b id="sc">0</b><span>Safety score</span></div>
+    <div class="grid"><div><b id="sd">0</b>km</div><div><b id="sm">0</b>top km/h</div><div><b id="sa">0</b>avg km/h</div><div><b id="sw">0</b>warnings</div></div>
+    <p id="sn" class="note"></p>
+    <button id="ok" class="pri wide">Done</button>
+  </dialog>
+</div>
+<script src="/app.js"></script>
+</body>
+</html>
